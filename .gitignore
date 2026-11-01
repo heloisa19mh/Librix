@@ -1,0 +1,25 @@
+
+# Ambiente virtual
+.venv/
+
+# Variaveis de ambiente e segredos
+.env
+.env.*
+
+# Permitir o modelo de configuração
+!.env.example
+
+# Arquivos temporarios do Python
+__pycache__/
+*.py[cod]
+
+# Arquivos de backup
+main_backup.txt
+*_backup.py
+
+# Configuracoes locais do editor
+.vscode/
+.idea/
+
+# Cache de testes
+.pytest_cache/

@@ -1,0 +1,1058 @@
+#app.librix-revelar,
+#inicio.librix-revelar {
+    animation: librix-revelar 0.55s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+#app.librix-revelar #views > section {
+    animation: none;
+}
+
+@keyframes librix-revelar {
+    from {
+        clip-path: circle(
+            0px at var(--toque-x) var(--toque-y)
+        );
+    }
+
+    to {
+        clip-path: circle(
+            var(--toque-raio) at var(--toque-x) var(--toque-y)
+        );
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #app.librix-revelar,
+    #inicio.librix-revelar {
+        animation: none !important;
+    }
+}
+/* Etapa 3 — Toggle Switch */
+
+#themeToggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    width: 100%;
+    gap: 10px;
+}
+
+/* Cápsula do interruptor */
+
+.theme-track {
+    position: relative;
+    display: inline-block;
+    flex-shrink: 0;
+
+    width: 54px;
+    height: 30px;
+
+    background: #a5b9cf;
+    border: 1px solid var(--border);
+    border-radius: 50px;
+
+    overflow: hidden;
+
+    transition: background 0.4s ease,
+                box-shadow 0.4s ease;
+}
+
+/* Estado ativado */
+
+#themeToggle[aria-checked="true"] .theme-track {
+    background: #3978c4;
+    box-shadow: 0 0 12px #3978c450;
+}
+
+/* Deslocamento da bolinha */
+
+.theme-slider {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+
+    width: 22px;
+    height: 22px;
+
+    transform: translateX(0);
+
+    transition: transform 0.45s
+        cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#themeToggle[aria-checked="true"] .theme-slider {
+    transform: translateX(24px);
+}
+
+/* Bolinha */
+
+.theme-knob {
+    display: block;
+
+    width: 22px;
+    height: 22px;
+
+    background: #ffffff;
+    border-radius: 50%;
+
+    box-shadow: 0 2px 5px #0003;
+}
+
+/* Squash and Stretch */
+
+#themeToggle.tema-animando .theme-knob {
+    animation: librix-switch-squash 0.45s ease-in-out;
+}
+
+@keyframes librix-switch-squash {
+    0% {
+        transform: scale(1, 1);
+    }
+
+    25% {
+        transform: scale(0.82, 1.12);
+    }
+
+    50% {
+        transform: scale(1.24, 0.82);
+    }
+
+    75% {
+        transform: scale(0.96, 1.04);
+    }
+
+    100% {
+        transform: scale(1, 1);
+    }
+}
+#themeToggle .theme-label {
+    color: var(--text);
+}
+
+/* Etapa 4 — Botão transformado em barra de progresso */
+
+/* Etapa 4 — Barra de progresso */
+
+button.librix-processando[aria-busy="true"] {
+    position: relative;
+    overflow: hidden;
+
+    width: min(var(--largura-botao, 180px), 100%);
+    min-height: var(--altura-botao, 48px);
+
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+
+    color: transparent;
+    opacity: 1;
+    cursor: progress;
+
+    transform: none;
+    transition: none;
+}
+
+/* Barra fina e arredondada */
+
+button.librix-processando::before {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+
+    height: 6px;
+    border-radius: 50px;
+
+    transform: translateY(-50%);
+
+    background-color: var(--line);
+
+    background-image: linear-gradient(
+        90deg,
+        transparent 32%,
+        #3978c4 42%,
+        #67d8ff 50%,
+        #3978c4 58%,
+        transparent 68%
+    );
+
+    background-size: 220% 100%;
+    background-repeat: no-repeat;
+
+    box-shadow: 0 0 8px #3978c430;
+
+    animation:
+        librix-comprimir-trilho 0.22s ease-out both,
+        librix-fluxo 1.1s linear infinite;
+}
+
+@keyframes librix-comprimir-trilho {
+    from {
+        height: var(--altura-botao, 48px);
+    }
+
+    to {
+        height: 6px;
+    }
+}
+
+@keyframes librix-fluxo {
+    from {
+        background-position: 100% center;
+    }
+
+    to {
+        background-position: 0% center;
+    }
+}
+
+/* Preenchimento final */
+
+button.librix-processando.librix-finalizando::before {
+    background-image: linear-gradient(
+        90deg,
+        #3978c4,
+        #67d8ff
+    );
+
+    background-size: 100% 100%;
+    background-position: left center;
+
+    animation:
+        librix-comprimir-trilho 0.22s ease-out both,
+        librix-preencher 0.8s ease-out both;
+}
+
+@keyframes librix-preencher {
+    from {
+        background-size: 20% 100%;
+    }
+
+    to {
+        background-size: 100% 100%;
+    }
+}
+
+/* Etapa 5 — Lei de Hick */
+
+.cadastro-opcionais {
+    min-width: 0;
+    background: var(--secondary);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    transition: border-color 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.cadastro-opcionais summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    min-height: 48px;
+    padding: 12px 14px;
+
+    font-size: 14px;
+    color: var(--text);
+    cursor: pointer;
+}
+
+.cadastro-opcionais summary:hover {
+    color: var(--title);
+}
+
+.cadastro-opcionais[open] {
+    border-color: var(--accent);
+    box-shadow: 0 0 12px #3978c420;
+}
+
+.cadastro-opcionais .ico {
+    color: var(--soft);
+    transition: transform 0.3s ease;
+}
+
+.cadastro-opcionais[open] .ico {
+    transform: rotate(180deg);
+}
+
+.cadastro-opcionais > .form-group {
+    padding: 14px;
+    margin-top: 0;
+    overflow: visible;
+}
+
+dialog .cadastro-opcionais {
+    margin-top: 14px;
+}
+
+/* Etapa 6 — Continuidade */
+
+#modalLivro[open] {
+    animation: none;
+}
+
+#modalLivro .modal-content {
+    padding-top: 14px;
+}
+
+#modalLivro .modal-close {
+    position: absolute;
+
+    top: 14px;
+    right: 14px;
+
+    float: none;
+    z-index: 1;
+}
+
+#detalheCapa {
+    display: grid;
+    place-items: center;
+
+    min-height: 225px;
+    padding: 22px;
+    margin: 18px 0 20px;
+
+    background: radial-gradient(
+        ellipse,
+        var(--ambient),
+        var(--surface)
+    );
+
+    border: 1px solid var(--line);
+    border-radius: 14px;
+}
+
+#detalheCapa .book {
+    --w: min(160px, 48vw);
+    --h: calc(var(--w) * 1.43);
+    --d: 22px;
+
+    --rx: -2deg;
+    --ry: -12deg;
+
+    box-shadow: 12px 12px 24px #0004;
+}
+
+/* Etapa 7 — Efeito Von Restorff */
+
+#cardAtrasos #atrasados {
+    background: none;
+    color: var(--title);
+}
+
+/* Estado de atenção */
+
+#cardAtrasos.atraso-destaque {
+    background: linear-gradient(
+        145deg,
+        var(--amber),
+        var(--surface)
+    );
+
+    border-color: var(--warn);
+
+    box-shadow:
+        inset 3px 0 var(--warn),
+        0 0 22px #e7bf7925;
+
+    animation: librix-destaque 0.5s ease-out;
+}
+
+#cardAtrasos.atraso-destaque #atrasados {
+    color: var(--warn);
+}
+
+#cardAtrasos.atraso-destaque .ico {
+    background: var(--amber);
+    color: var(--warn);
+}
+
+#atalhoAtrasos {
+    display: inline-flex;
+    align-items: center;
+
+    margin-top: 14px;
+    padding: 8px 12px;
+
+    color: var(--warn);
+    background: var(--amber);
+
+    border: 1px solid var(--warn);
+    border-radius: 8px;
+
+    font-size: 13px;
+}
+
+#atalhoAtrasos:hover {
+    filter: brightness(1.15);
+}
+
+@keyframes librix-destaque {
+    0% {
+        transform: scale(0.97);
+    }
+
+    60% {
+        transform: scale(1.025);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+#descricaoAtrasos {
+    display: block;
+    line-height: 1.5;
+}
+
+#atalhoAtrasos {
+    display: flex;
+    width: fit-content;
+    max-width: 100%;
+    margin-top: 12px;
+}
+
+/* Etapa 8 — Volume nos botões */
+
+:is(
+    .btn-primary,
+    .buy,
+    .btn-editar,
+    .btn-excluir,
+    .btn-devolver,
+    .btn-outline,
+    .shortcuts a,
+    .glass a[href^="#"],
+    header a[href^="#"]
+):not(:disabled, .librix-processando) {
+
+    box-shadow:
+        inset 0 1px 0 #ffffff25,
+        0 3px 0 var(--volume-base, #10243d),
+        0 6px 12px #0003;
+
+    transition:
+        transform 0.16s ease,
+        box-shadow 0.16s ease,
+        filter 0.16s ease;
+}
+
+/* Volume acompanha a cor de cada ação */
+
+.btn-excluir {
+    --volume-base: #542d39;
+}
+
+.btn-devolver {
+    --volume-base: #203f38;
+}
+
+[data-theme="light"] .btn-editar,
+[data-theme="light"] .btn-outline {
+    --volume-base: #a5b9cf;
+}
+
+/* Mouse sobre o botão */
+
+@media (hover: hover) and (pointer: fine) {
+
+    :is(
+        .btn-primary,
+        .buy,
+        .btn-editar,
+        .btn-excluir,
+        .btn-devolver,
+        .btn-outline,
+        .shortcuts a,
+        .glass a[href^="#"],
+        header a[href^="#"]
+    ):not(:disabled, .librix-processando):hover {
+
+        transform: translateY(-1px);
+
+        box-shadow:
+            inset 0 1px 0 #ffffff35,
+            0 4px 0 var(--volume-base, #10243d),
+            0 8px 14px #0004;
+    }
+}
+
+/* Botão pressionado */
+
+:is(
+    .btn-primary,
+    .buy,
+    .btn-editar,
+    .btn-excluir,
+    .btn-devolver,
+    .btn-outline,
+    .shortcuts a,
+    .glass a[href^="#"],
+    header a[href^="#"]
+):not(:disabled, .librix-processando):active {
+
+    transform: translateY(3px) scale(0.99);
+
+    box-shadow:
+        inset 0 2px 4px #0003,
+        0 0 0 var(--volume-base, #10243d);
+}
+
+/* Etapa 9 — Regra de Pico e Fim */
+
+#toast {
+    --feedback-cor: var(--good);
+    --feedback-fundo: var(--forest);
+
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    min-width: min(300px, 92vw);
+    max-width: min(460px, 92vw);
+
+    padding: 16px 20px 19px;
+
+    background: var(--feedback-fundo);
+    color: var(--feedback-cor);
+
+    border-color: var(--feedback-cor);
+    border-radius: 14px;
+
+    overflow: hidden;
+}
+
+/* Notificação de erro */
+
+#toast.failure {
+    --feedback-cor: var(--bad);
+    --feedback-fundo: var(--wine);
+}
+
+/* Notificação de atenção */
+
+#toast.warning {
+    --feedback-cor: var(--warn);
+    --feedback-fundo: var(--amber);
+}
+
+/* Ícone */
+
+.feedback-icone {
+    display: grid;
+    place-items: center;
+
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: color-mix(
+        in srgb,
+        var(--feedback-cor) 15%,
+        transparent
+    );
+}
+
+.feedback-icone .ico {
+    width: 23px;
+    height: 23px;
+    color: var(--feedback-cor);
+}
+
+.feedback-texto {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Animação da confirmação */
+
+#toast.show:not(.failure) .feedback-icone {
+    animation: librix-confirmacao 0.45s ease-out;
+}
+
+@keyframes librix-confirmacao {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+
+    65% {
+        transform: scale(1.18);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Indicador de duração da notificação */
+
+#toast.show::after {
+    content: "";
+
+    position: absolute;
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    height: 3px;
+
+    background: var(--feedback-cor);
+
+    transform-origin: left;
+
+    animation: librix-tempo-toast
+        var(--toast-duracao, 4200ms)
+        linear forwards;
+}
+
+@keyframes librix-tempo-toast {
+    from {
+        transform: scaleX(1);
+    }
+
+    to {
+        transform: scaleX(0);
+    }
+}
+
+/* Tema claro */
+
+[data-theme="light"] #toast {
+    --feedback-cor: #19654f;
+    --feedback-fundo: #dcf3ea;
+}
+
+[data-theme="light"] #toast.failure {
+    --feedback-cor: #952738;
+    --feedback-fundo: #ffe5e7;
+}
+
+[data-theme="light"] #toast.warning {
+    --feedback-cor: #744a00;
+    --feedback-fundo: #fff1d3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #toast::after {
+        display: none;
+    }
+}
+
+/* =====================================
+   AJUSTES VISUAIS — COFFEE PALETTE
+   ===================================== */
+
+/* Brilho superior dos retângulos */
+
+#inicio .frame::before,
+#inicio .choices .glass::before {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--edge),
+    var(--title),
+    var(--edge),
+    transparent
+  );
+
+  box-shadow: 0 0 12px var(--soft);
+}
+
+/* Símbolo decorativo de devoluções */
+
+#inicio .board .check {
+  color: var(--title);
+  border-color: var(--edge);
+
+  background: radial-gradient(
+    var(--ambient),
+    var(--surface)
+  );
+
+  filter: drop-shadow(
+    0 0 8px var(--shadow)
+  );
+}
+
+/* Pontinhos decorativos dos leitores */
+
+.people b::after {
+  background: var(--eletrico);
+  box-shadow: 0 0 8px #255BFF50;
+}
+
+/* Texto do seletor de tema */
+
+#menuLateral #themeToggle,
+#menuLateral #themeToggle .theme-label {
+  color: var(--nav-text);
+}
+
+#menuLateral #themeToggle .theme-label {
+  font-weight: 600;
+  opacity: 1;
+}
+
+/* Botão de exclusão */
+
+button.btn-excluir {
+  background: #A32638;
+  border-color: #C34A59;
+  color: #FFFFFF;
+}
+
+button.btn-excluir:hover {
+  background: #BD3044;
+  border-color: #E06470;
+  color: #FFFFFF;
+}
+
+/* Botão de devolução */
+
+button.btn-devolver {
+  background: #25633E;
+  border-color: #438658;
+  color: #FFFFFF;
+}
+
+button.btn-devolver:hover {
+  background: #31794C;
+  color: #FFFFFF;
+}
+
+/* Indicador de empréstimo devolvido */
+
+td .status-devolvido,
+.row .back {
+  display: inline-block;
+  background: #254F37;
+  color: #C1F5CF;
+  border: 1px solid #82BD95;
+  font-weight: 600;
+}
+
+/* Indicador no tema claro */
+
+:root[data-theme="light"] td .status-devolvido,
+:root[data-theme="light"] .row .back {
+  background: #D4EACD;
+  color: #205B37;
+  border-color: #478351;
+}
+
+/* Botão de acesso da página inicial */
+
+#inicio header a[href="#painel"] {
+  background: var(--eletrico);
+  color: var(--on-accent);
+  border-color: var(--eletrico);
+}
+
+/* Inversão automática da logo */
+
+/* Logo cacau sobre fundo amarelo */
+
+:root[data-theme="light"]
+#inicio img[src*="marca.svg"],
+
+:root:not([data-theme="light"])
+.app-toolbar img[src*="marca.svg"] {
+  content: url("/frontend/marca-cacau.svg");
+}
+
+/* Logo manteiga sobre fundo cacau */
+
+:root:not([data-theme="light"])
+#inicio img[src*="marca.svg"],
+
+:root[data-theme="light"]
+.app-toolbar img[src*="marca.svg"] {
+  content: url("/frontend/marca.svg?v=coffee2");
+}
+
+/* ETAPA 10 — INK REVEAL */
+
+html.librix-tinta-tema::view-transition-group(root) {
+  animation: none;
+}
+
+html.librix-tinta-tema::view-transition-old(root) {
+  animation: none;
+  mix-blend-mode: normal;
+  z-index: 1;
+}
+
+html.librix-tinta-tema::view-transition-new(root) {
+  mix-blend-mode: normal;
+  z-index: 2;
+
+  animation: librix-espalhar-tinta
+    0.75s cubic-bezier(0.2, 0.6, 0.3, 1) both;
+}
+
+@keyframes librix-espalhar-tinta {
+  from {
+    clip-path: circle(
+      0px at var(--tinta-x) var(--tinta-y)
+    );
+  }
+
+  to {
+    clip-path: circle(
+      var(--tinta-raio) at
+      var(--tinta-x) var(--tinta-y)
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.librix-tinta-tema::view-transition-new(root) {
+    animation: none !important;
+  }
+}
+
+/* ETAPA 11 — ROLETA DOS INDICADORES */
+
+.librix-roleta-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.librix-roleta-wrap > h3 {
+  grid-area: 1 / 1;
+}
+
+.librix-roleta-oculto {
+  opacity: 0;
+}
+
+.librix-roleta-camada {
+  grid-area: 1 / 1;
+  align-self: center;
+
+  display: flex;
+  height: 1lh;
+  overflow: hidden;
+
+  pointer-events: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.librix-roleta-digito {
+  display: flex;
+  flex-direction: column;
+
+ animation: librix-girar-numero 1.7s
+  cubic-bezier(0.25, 0.65, 0.3, 1) both;
+}
+
+.librix-roleta-digito > div {
+  height: 1lh;
+  flex-shrink: 0;
+}
+
+@keyframes librix-girar-numero {
+  from {
+    transform: translateY(-95.238095%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* ETAPA 12 — SLIDE TO REVEAL */
+
+.librix-linha-revelavel > td:not(:last-child) {
+  cursor: pointer;
+}
+
+.librix-dado-linha {
+  transition: transform 0.35s
+    cubic-bezier(0.2, 0.6, 0.3, 1);
+}
+
+/* Deslocamento da linha */
+
+.librix-linha-aberta .librix-dado-linha {
+  transform: translateX(-12px);
+}
+
+/* Área das ações */
+
+.librix-acoes-trilho {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 40px;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Botões escondidos */
+
+.librix-acoes-conteudo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transform: translateX(24px) scaleX(0.5);
+  transform-origin: right center;
+
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.6, 0.3, 1),
+    opacity 0.25s,
+    visibility 0s 0.35s;
+}
+
+/* Botões abertos */
+
+.librix-linha-aberta .librix-acoes-conteudo {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+
+  transform: translateX(0) scaleX(1);
+
+  transition-delay: 0s;
+}
+
+.librix-acoes-conteudo button {
+  margin: 0;
+}
+
+/* Botão dos três pontinhos */
+
+button.librix-acoes-toggle {
+  width: 40px;
+  height: 40px;
+  min-height: 40px;
+
+  padding: 0;
+
+  background: var(--ambient);
+  border: 1px solid var(--border);
+  color: var(--title);
+
+  font-size: 24px;
+  border-radius: 10px;
+
+  transition:
+    background 0.25s,
+    transform 0.35s;
+}
+
+button.librix-acoes-toggle[aria-expanded="true"] {
+  background: var(--eletrico);
+  border-color: var(--eletrico);
+  color: #FFFFFF;
+}
+
+.librix-acoes-toggle:active {
+  transform: scale(0.9);
+}
+
+/* ETAPA 13 — CONFIRMAÇÃO DESENHADA */
+
+#toast.sucesso-desenhado {
+  width: 80px;
+  height: 80px;
+  min-width: 0;
+
+  padding: 0;
+  gap: 0;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 50%;
+
+  background: var(--forest);
+  color: var(--good);
+  border: 1px solid var(--good);
+}
+
+/* Remove a barra de duração */
+
+#toast.sucesso-desenhado::after {
+  display: none;
+}
+
+/* Ícone de confirmação */
+
+#toast.sucesso-desenhado .feedback-icone {
+  width: 56px;
+  height: 56px;
+
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+
+#toast.sucesso-desenhado.show .feedback-icone {
+  animation: none;
+}
+
+.librix-check-svg {
+  width: 56px;
+  height: 56px;
+}
+
+.librix-check-svg circle,
+.librix-check-svg path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+#toast.show .librix-check-svg circle {
+  animation: librix-desenhar-check
+    0.45s ease both;
+}
+
+#toast.show .librix-check-svg path {
+  animation: librix-desenhar-check
+    0.35s 0.45s ease both;
+}
+
+@keyframes librix-desenhar-check {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Texto oculto apenas visualmente */
+
+#toast.sucesso-desenhado .feedback-texto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+
+  padding: 0;
+  margin: -1px;
+
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .librix-check-svg circle,
+  .librix-check-svg path {
+    stroke-dashoffset: 0;
+    animation: none !important;
+  }
+}

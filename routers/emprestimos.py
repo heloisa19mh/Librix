@@ -253,6 +253,109 @@ def registrar_devolucao(
 
         conexao.commit()
 
+
+
+@router.put("/{id_emprestimo}")
+def atualizar_emprestimo(
+    id_emprestimo: int,
+    emprestimo: EmprestimoCriar
+):
+    if emprestimo.data_prevista <= emprestimo.data_emprestimo:
+        raise HTTPException(
+            status_code=422,
+            detail="A data prevista deve ser posterior à data do empréstimo"
+        )
+
+    try:
+        with conectar() as conexao:
+            with conexao.cursor() as cursor:
+                cursor.execute("""
+                    SELECT data_devolucao
+                    FROM emprestimo
+                    WHERE id_emprestimo = %s
+                    FOR UPDATE;
+                """, (id_emprestimo,))
+
+                registro = cursor.fetchone()
+
+                if registro is None:
+                    raise HTTPException(
+                        status_code=404,
+                        detail="Empréstimo não encontrado"
+                    )
+
+                if registro[0] is not None:
+                    raise HTTPException(
+                        status_code=409,
+                        detail="Não é possível editar um empréstimo já devolvido"
+                    )
+
+                cursor.execute("""
+                    UPDATE emprestimo
+                    SET id_livro = %s,
+                        id_leitor = %s,
+                        data_emprestimo = %s,
+                        data_prevista = %s
+                    WHERE id_emprestimo = %s;
+                """, (
+                    emprestimo.id_livro,
+                    emprestimo.id_leitor,
+                    emprestimo.data_emprestimo,
+                    emprestimo.data_prevista,
+                    id_emprestimo
+                ))
+
+                conexao.commit()
+
+    except ForeignKeyViolation:
+        raise HTTPException(
+            status_code=404,
+            detail="Livro ou leitor não encontrado"
+        )
+
+    except UniqueViolation:
+        raise HTTPException(
+            status_code=409,
+            detail="Este livro já possui um empréstimo em aberto"
+        )
+
+    except CheckViolation:
+        raise HTTPException(
+            status_code=422,
+            detail="As datas do empréstimo são inválidas"
+        )
+
+    return {
+        "mensagem": "Empréstimo atualizado com sucesso!",
+        "id_emprestimo": id_emprestimo
+    }
+
+
+@router.delete("/{id_emprestimo}")
+def excluir_emprestimo(id_emprestimo: int):
+    with conectar() as conexao:
+        with conexao.cursor() as cursor:
+            cursor.execute("""
+                DELETE FROM emprestimo
+                WHERE id_emprestimo = %s
+                RETURNING id_emprestimo;
+            """, (id_emprestimo,))
+
+            emprestimo = cursor.fetchone()
+
+            if emprestimo is None:
+                raise HTTPException(
+                    status_code=404,
+                    detail="Empréstimo não encontrado"
+                )
+
+            conexao.commit()
+
+    return {
+        "mensagem": "Empréstimo excluído com sucesso!",
+        "id_emprestimo": id_emprestimo
+    }
+
     return {
         "mensagem": "Devolução registrada com sucesso!",
         "id_emprestimo": id_emprestimo,

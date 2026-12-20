@@ -1,0 +1,1169 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Librix | Sistema de Gestão de Bibliotecas</title>
+
+<meta
+    name="description"
+    content="Conheça o Librix, sistema de gestão de bibliotecas para organizar livros, leitores, empréstimos e devoluções. Experimente a demonstração."
+/>
+
+<meta name="robots" content="index, follow" />
+
+<meta name="author" content="Maria Heloísa" />
+
+<meta name="theme-color" content="#3A2218" />
+
+<meta property="og:type" content="website" />
+
+<meta
+    property="og:title"
+    content="Librix | Sistema de Gestão de Bibliotecas"
+/>
+
+<meta
+    property="og:description"
+    content="Seu acervo, conectado em um só lugar."
+/>
+
+<meta property="og:locale" content="pt_BR" />
+
+<!-- SEO_CANONICAL -->
+<!-- SEO_JSON_LD -->
+
+    <link rel="icon" href="/frontend/marca.svg" />
+    <link rel="stylesheet" href="/frontend/livro.css" />
+<link rel="stylesheet" href="/frontend/style.css?v=coffee1" />
+
+<link rel="stylesheet" href="/frontend/transicoes.css?v=glass15" />
+
+<link rel="stylesheet" href="/frontend/menu.css?v=glass16" />
+<script src="/frontend/transicoes.js?v=glass15"></script>
+<link rel="stylesheet" href="/frontend/acesso.css?v=1" />
+<script src="/frontend/demo.js?v=2"></script>
+<script src="/frontend/acesso.js?v=producao1"></script>
+<script src="/frontend/script.js?v=producao1"></script>
+
+</head>
+  <body>
+    <svg aria-hidden="true" width="0" height="0" style="position: absolute">
+      <symbol id="i-library-big" viewBox="0 0 24 24">
+        <rect width="8" height="18" x="3" y="3" rx="1" />
+        <path d="M7 3v18" />
+        <path
+          d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"
+        />
+      </symbol>
+      <symbol id="i-book-open" viewBox="0 0 24 24">
+        <path d="M12 5v16" />
+        <path
+          d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"
+        />
+      </symbol>
+      <symbol id="i-users-round" viewBox="0 0 24 24">
+        <path d="M18 21a8 8 0 0 0-16 0" />
+        <circle cx="10" cy="8" r="5" />
+        <path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3" />
+      </symbol>
+      <symbol id="i-calendar-clock" viewBox="0 0 24 24">
+        <path d="M16 2v3" />
+        <path d="M17 15.5v1.7l1 .625" />
+        <path
+          d="M21 8.936V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.935"
+        />
+        <path d="M3 9h9.873" />
+        <path d="M8 2v3" />
+        <circle cx="17" cy="17" r="5" />
+      </symbol>
+      <symbol id="i-circle-check" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <path d="m16 9-5.5 5.5L8 12" />
+      </symbol>
+      <symbol id="i-chart-column" viewBox="0 0 24 24">
+        <path d="M3 3v16a2 2 0 0 0 2 2h16" />
+        <path d="M18 17V9" />
+        <path d="M13 17V5" />
+        <path d="M8 17v-3" />
+      </symbol>
+      <symbol id="i-code-xml" viewBox="0 0 24 24">
+        <path d="m18 16 4-4-4-4" />
+        <path d="m6 8-4 4 4 4" />
+        <path d="m14.5 4-5 16" />
+      </symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24">
+        <path d="M5 12h14" />
+        <path d="m12 5 7 7-7 7" />
+      </symbol>
+      <symbol id="i-external-link" viewBox="0 0 24 24">
+        <path d="M15 3h6v6" />
+        <path d="M10 14 21 3" />
+        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+      </symbol>
+      <symbol id="i-layout-dashboard" viewBox="0 0 24 24">
+        <rect width="7" height="9" x="3" y="3" rx="1" />
+        <rect width="7" height="5" x="14" y="3" rx="1" />
+        <rect width="7" height="9" x="14" y="12" rx="1" />
+        <rect width="7" height="5" x="3" y="16" rx="1" />
+      </symbol>
+      <symbol id="i-house" viewBox="0 0 24 24">
+        <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+        <path
+          d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+        />
+      </symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24">
+        <path d="M4 5h16" />
+        <path d="M4 12h16" />
+        <path d="M4 19h16" />
+      </symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2" />
+        <path d="M12 20v2" />
+        <path d="m4.93 4.93 1.41 1.41" />
+        <path d="m17.66 17.66 1.41 1.41" />
+        <path d="M2 12h2" />
+        <path d="M20 12h2" />
+        <path d="m6.34 17.66-1.41 1.41" />
+        <path d="m19.07 4.93-1.41 1.41" />
+      </symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24">
+        <path
+          d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"
+        />
+      </symbol>
+      <symbol id="i-search" viewBox="0 0 24 24">
+        <path d="m21 21-4.34-4.34" />
+        <circle cx="11" cy="11" r="8" />
+      </symbol>
+      <symbol id="i-user-round" viewBox="0 0 24 24">
+        <circle cx="12" cy="8" r="5" />
+        <path d="M20 21a8 8 0 0 0-16 0" />
+      </symbol>
+      <symbol id="i-chevron-down" viewBox="0 0 24 24">
+        <path d="m6 9 6 6 6-6" />
+      </symbol>
+      <symbol id="i-pencil" viewBox="0 0 24 24">
+        <path
+          d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
+        />
+        <path d="m15 5 4 4" />
+      </symbol>
+      <symbol id="i-trash-2" viewBox="0 0 24 24">
+        <path d="M10 11v6" />
+        <path d="M14 11v6" />
+        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+        <path d="M3 6h18" />
+        <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+      </symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24">
+        <path d="M5 12h14" />
+        <path d="M12 5v14" />
+      </symbol>
+      <symbol id="i-clock-alert" viewBox="0 0 24 24">
+        <path d="M12 6v6l4 2" />
+        <path d="M20 12v5" />
+        <path d="M20 21h.01" />
+        <path d="M21.25 8.2A10 10 0 1 0 16 21.16" />
+      </symbol>
+      <symbol id="i-x" viewBox="0 0 24 24">
+        <path d="M18 6 6 18" />
+        <path d="m6 6 12 12" />
+      </symbol>
+      <symbol id="i-undo-2" viewBox="0 0 24 24">
+        <path d="M9 14 4 9l5-5" />
+        <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11" />
+      </symbol>
+      <symbol id="i-book-check" viewBox="0 0 24 24">
+        <path
+          d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"
+        />
+        <path d="m9 9.5 2 2 4-4" />
+      </symbol>
+      <symbol id="i-book-up" viewBox="0 0 24 24">
+        <path d="M12 13V7" />
+        <path
+          d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"
+        />
+        <path d="m9 10 3-3 3 3" />
+      </symbol>
+      <symbol id="i-github" viewBox="0 0 24 24">
+        <title>GitHub</title>
+        <path
+          d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+        />
+      </symbol>
+    </svg>
+    <main id="inicio">
+      <section class="intro">
+        <header>
+          <strong>Librix</strong
+          ><img src="/frontend/marca.svg" alt="" width="36" height="36" />
+          <div>
+            <a
+              href="https://github.com/heloisa19mh/Librix"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              ><svg class="ico github" aria-hidden="true">
+                <use href="#i-github" /></svg></a
+            ><a href="#painel">Acessar painel</a>
+          </div>
+        </header>
+        <div class="kicker">Conheça</div>
+        <h1>Librix</h1>
+        <p>
+          Seu acervo, conectado em um só lugar.<br />Uma nova experiência em
+          gestão de bibliotecas.
+        </p>
+        <div class="deck">
+          <article class="glass left">
+            <svg class="ico users-round" aria-hidden="true">
+              <use href="#i-users-round" />
+            </svg>
+            <h2>Leitores</h2>
+            <p>Perfis de leitores</p>
+            <div class="row"><b>AM</b>Ana Martins<small>Ativo</small></div>
+            <div class="row"><b>JS</b>João Silva<small>Ativo</small></div>
+            <div class="row"><b>MC</b>Maria Costa<small>Ativo</small></div>
+            <a href="#leitores">Acessar leitores</a>
+          </article>
+          <article class="glass center">
+            <svg class="ico book-open" aria-hidden="true">
+              <use href="#i-book-open" />
+            </svg>
+            <h2>Acervo Librix</h2>
+            <p>Descubra seu próximo livro.</p>
+            <form id="quick">
+              <svg class="ico search" aria-hidden="true">
+                <use href="#i-search" /></svg
+              ><input
+                type="search"
+                placeholder="Buscar livros..."
+                aria-label="Buscar no catálogo"
+              />
+            </form>
+            <div id="heroBook">Carregando acervo…</div>
+            <a href="#catalogo">Acessar catálogo</a>
+          </article>
+          <article class="glass right">
+            <svg class="ico calendar-clock" aria-hidden="true">
+              <use href="#i-calendar-clock" />
+            </svg>
+            <h2>Empréstimos</h2>
+            <p>Histórico de circulação</p>
+            <div class="row">
+              Dom Casmurro<small class="">Em andamento</small>
+            </div>
+            <div class="row">
+              O Pequeno Príncipe<small class="late">Em atraso</small>
+            </div>
+            <div class="row">
+              Capitães da Areia<small class="back">Devolvido</small>
+            </div>
+            <a href="#emprestimos">Acessar empréstimos</a>
+          </article>
+        </div>
+      </section>
+      <section class="features">
+        <div class="kicker">Gestão integrada</div>
+        <h2>Uma plataforma.<br />Infinitas histórias.</h2>
+        <p>
+          Gerencie livros, leitores e empréstimos em um único ambiente.<br />Mais
+          organização, controle e praticidade para sua biblioteca.
+        </p>
+        <div class="frame">
+          <div class="board">
+            <a href="#catalogo"
+              ><div class="shelf"><b></b><b></b><b></b><b></b><b></b></div>
+              Acervo digital</a
+            ><a href="#leitores"
+              ><div class="people">
+                <b
+                  ><svg class="ico user-round" aria-hidden="true">
+                    <use href="#i-user-round" /></svg></b
+                ><b
+                  ><svg class="ico user-round" aria-hidden="true">
+                    <use href="#i-user-round" /></svg></b
+                ><b
+                  ><svg class="ico user-round" aria-hidden="true">
+                    <use href="#i-user-round" /></svg
+                ></b>
+              </div>
+              Gestão de leitores</a
+            ><a href="#emprestimos"
+              ><div class="calendar">
+                <svg class="ico calendar-clock" aria-hidden="true">
+                  <use href="#i-calendar-clock" />
+                </svg>
+              </div>
+              Empréstimos</a
+            ><a href="#devolucoes"
+              ><div class="check">
+                <svg class="ico circle-check" aria-hidden="true">
+                  <use href="#i-circle-check" />
+                </svg>
+              </div>
+              Devoluções</a
+            ><a href="#catalogo"
+              ><div class="bars"><b></b><b></b><b></b><b></b></div>
+              Disponibilidade</a
+            >
+          </div>
+        </div>
+      </section>
+      <section class="access">
+        <h2>Sua biblioteca começa aqui.</h2>
+        <div class="choices">
+          <article class="glass">
+            <div>
+              <strong
+                ><img src="/frontend/marca.svg" alt="" width="36" height="36" />
+                Librix</strong
+              >
+            </div>
+            <h3>Acessar o Librix</h3>
+            <p>Sistema de gestão de bibliotecas.</p>
+            <a href="#painel"
+              ><svg class="ico external-link" aria-hidden="true">
+                <use href="#i-external-link" />
+              </svg>
+              Acessar sistema
+              <svg class="ico arrow-right" aria-hidden="true">
+                <use href="#i-arrow-right" /></svg
+            ></a>
+          </article>
+          <article class="glass">
+            <div>
+              <strong
+                ><svg class="ico github" aria-hidden="true">
+                  <use href="#i-github" /></svg
+              ></strong>
+            </div>
+            <h3>Explore no GitHub</h3>
+            <p>Conheça o código por trás do projeto.</p>
+            <a
+              href="https://github.com/heloisa19mh/Librix"
+              target="_blank"
+              rel="noopener noreferrer"
+              ><svg class="ico github" aria-hidden="true">
+                <use href="#i-github" />
+              </svg>
+              Ver repositório
+              <svg class="ico arrow-right" aria-hidden="true">
+                <use href="#i-arrow-right" /></svg
+            ></a>
+          </article>
+        </div>
+        <span class="seal"
+          ><svg class="ico code-xml" aria-hidden="true">
+            <use href="#i-code-xml" />
+          </svg>
+          Desenvolvido para conectar histórias.</span
+        >
+      </section>
+      <footer>
+        <img src="/frontend/marca.svg" alt="" width="36" height="36" /> Librix ©
+        <span id="year"></span><span>Desenvolvido para conectar histórias.</span
+        ><a
+          href="https://github.com/heloisa19mh/Librix"
+          target="_blank"
+          rel="noopener noreferrer"
+          >GitHub</a
+        ><a href="#painel">Acessar sistema</a>
+        <nav aria-label="Informações sobre o Librix"
+     style="display: flex; flex-wrap: wrap; gap: 16px;">
+
+    <a href="/funcionalidades">Funcionalidades</a>
+    <a href="/sobre">Sobre</a>
+    <a href="/faq">FAQ</a>
+
+</nav>
+      </footer>
+    </main>
+    <div id="app" hidden>
+<div class="menu-shell">
+
+  <!-- Cartão da marca e expansão -->
+
+  <div class="app-toolbar">
+    <button
+      type="button"
+      id="menuToggle"
+      aria-label="Expandir menu"
+      aria-expanded="false"
+      aria-controls="menuLateral"
+    >
+      <img
+        class="menu-marca"
+        src="/frontend/marca.svg"
+        alt=""
+        width="36"
+        height="36"
+      />
+
+      <strong class="menu-nome">Librix</strong>
+
+      <svg class="ico menu-seta" aria-hidden="true">
+        <use href="#i-chevron-down" />
+      </svg>
+    </button>
+  </div>
+
+  <aside id="menuLateral" inert>
+
+    <!-- Cartão das funcionalidades -->
+
+    <nav id="menuPrincipal" aria-label="Menu do sistema">
+
+      <a href="#painel" title="Visão geral">
+        <svg class="ico" aria-hidden="true">
+          <use href="#i-layout-dashboard" />
+        </svg>
+        <span class="menu-texto">Visão geral</span>
+      </a>
+
+      <a href="#catalogo" title="Catálogo">
+        <svg class="ico" aria-hidden="true">
+          <use href="#i-library-big" />
+        </svg>
+        <span class="menu-texto">Catálogo</span>
+      </a>
+
+      <a href="#gerenciarLivros" title="Livros">
+        <svg class="ico" aria-hidden="true">
+          <use href="#i-book-open" />
+        </svg>
+        <span class="menu-texto">Livros</span>
+      </a>
+
+      <a href="#leitores" title="Leitores">
+        <svg class="ico" aria-hidden="true">
+          <use href="#i-users-round" />
+        </svg>
+        <span class="menu-texto">Leitores</span>
+      </a>
+
+      <a href="#emprestimos" title="Empréstimos">
+        <svg class="ico" aria-hidden="true">
+          <use href="#i-calendar-clock" />
+        </svg>
+        <span class="menu-texto">Empréstimos</span>
+      </a>
+
+      <a href="#devolucoes" title="Devoluções">
+        <svg class="ico" aria-hidden="true">
+          <use href="#i-circle-check" />
+        </svg>
+        <span class="menu-texto">Devoluções</span>
+      </a>
+
+      <div class="menu-divisor" aria-hidden="true"></div>
+
+      <a href="#inicio" title="Voltar ao início">
+        <svg class="ico" aria-hidden="true">
+          <use href="#i-house" />
+        </svg>
+        <span class="menu-texto">Voltar ao início</span>
+      </a>
+
+    </nav>
+
+    <!-- Cartão do seletor de tema -->
+
+    <div class="menu-tema">
+      <button
+        id="themeToggle"
+        type="button"
+        role="switch"
+        aria-checked="true"
+        aria-label="Tema escuro"
+      >
+        <span class="theme-label">Tema escuro</span>
+
+        <span class="theme-track" aria-hidden="true">
+          <span class="theme-slider">
+            <span class="theme-knob"></span>
+          </span>
+        </span>
+      </button>
+    </div>
+
+  </aside>
+</div>
+      <div id="views" role="main" tabindex="-1"></div>
+        <div class="acesso-sessao">
+  <span id="modoAcesso">Acesso administrativo</span>
+
+  <button id="sairLibrix" type="button" class="btn-outline">
+    Sair
+  </button>
+</div>
+        <div id="errors" role="alert" hidden>
+          Falha ao carregar dados.
+          <button onclick="location.reload()">Tentar novamente</button>
+        </div>
+        <section class="dashboard" id="painel">
+          <div class="dashboard-header">
+            <div>
+              <p class="dashboard-label">VISÃO GERAL</p>
+              <h2 class="section-title">Painel administrativo</h2>
+              <p class="dashboard-description">
+                Acompanhe os principais indicadores da biblioteca e gerencie seu
+                acervo em um só lugar
+              </p>
+            </div>
+          </div>
+
+          <div class="dashboard-grid">
+            <div class="card dashboard-card">
+              <p>Total de livros</p>
+              <h3 id="totalLivros">…</h3>
+              <span>Livros cadastrados no acervo</span>
+            </div>
+
+            <div class="card dashboard-card">
+              <p>Livros disponíveis</p>
+              <h3 id="totalDisponiveis">…</h3>
+              <span>Disponíveis para empréstimo</span>
+            </div>
+
+            <div class="card dashboard-card">
+              <p>Livros emprestados</p>
+              <h3 id="totalEmprestados">…</h3>
+              <span>Livros aguardando devolução</span>
+            </div>
+
+            <div class="card dashboard-card">
+              <p>Leitores Cadastrados</p>
+              <h3 id="totalLeitores">…</h3>
+              <span>Leitores registrados no Sistema</span>
+            </div>
+
+            <div class="card dashboard-card">
+              <p>Empréstimos ativos</p>
+              <h3 id="emprestimosAtivos">…</h3>
+              <span>Livros Aguardando devolução</span>
+            </div>
+
+            <div class="card dashboard-card">
+              <p>Devoluções Realizadas</p>
+              <h3 id="totalDevolucoes">…</h3>
+              <span>Empréstimos já finalizados</span>
+            </div>
+
+          <div class="card dashboard-card" id="cardAtrasos">
+
+    <p>Em atraso</p>
+
+    <h3 id="atrasados" aria-live="polite">…</h3>
+
+    <span id="descricaoAtrasos">
+        Prazo de devolução vencido
+    </span>
+
+    <a id="atalhoAtrasos" href="#devolucoes" hidden>
+        Revisar devoluções
+    </a>
+
+</div>
+          </div>
+          <div class="shortcuts">
+            <a href="#gerenciarLivros">Cadastrar livro</a
+            ><a href="#leitores">Cadastrar leitor</a
+            ><a href="#emprestimos">Registrar empréstimo</a>
+          </div>
+        </section>
+
+        <section class="card readers-section" id="leitores">
+          <div class="readers-header">
+            <div>
+              <p class="dashboard-label">GERENCIAMENTO</p>
+              <h2>Leitores Cadastrados</h2>
+              <p>
+                Cadastre novos leitores e consulte os registros da biblioteca.
+              </p>
+            </div>
+          </div>
+
+          <form id="formLeitor" class="reader-form">
+            <div class="form-group">
+              <label for="nomeLeitor">Nome Completo</label>
+              <input
+                type="text"
+                id="nomeLeitor"
+                name="nome"
+                placeholder="Digite o nome do leitor"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="emailLeitor">E-mail</label>
+              <input
+                type="email"
+                id="emailLeitor"
+                name="email"
+                placeholder="exemplo@email.com"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="telefoneLeitor">Telefone</label>
+              <input
+                type="text"
+                name="telefone"
+                id="telefoneLeitor"
+                placeholder="(61) 99999-9999"
+                maxlength="15"
+                required
+              />
+            </div>
+
+            <button type="submit" class="btn-primary">Cadastrar leitor</button>
+          </form>
+
+          <details open class="readers-list crud-list">
+            <summary>Lista de leitores</summary>
+
+            <div class="table-wrapper">
+              <table class="readers-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Nome</th>
+                    <th>E-mail</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+
+                <tbody id="tabelaLeitores">
+                  <tr>
+                    <td colspan="4">Nenhum leitor carregado.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </section>
+
+        <!-- GERENCIAMENTO DE EMPRÉSTIMOS -->
+        <section class="card readers-section" id="emprestimos">
+          <h2 id="returnTitle" hidden>Devoluções</h2>
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Biblioteca</p>
+              <h2>Gerenciar empréstimos</h2>
+              <p>Registre empréstimos e acompanhe as devoluções.</p>
+            </div>
+          </div>
+
+          <form id="formEmprestimo" class="reader-form">
+            <div class="form-group">
+              <label for="livroEmprestimo">Livro</label>
+              <select id="livroEmprestimo" required>
+                <option value="">Selecione um livro</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="leitorEmprestimo">Leitor</label>
+              <select id="leitorEmprestimo" required>
+                <option value="">Selecione um leitor</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="dataEmprestimo">Data do empréstimo</label>
+              <input type="date" id="dataEmprestimo" required />
+            </div>
+
+            <div class="form-group">
+              <label for="dataPrevista">Devolução prevista</label>
+              <input type="date" id="dataPrevista" required />
+            </div>
+
+            <button type="submit" class="btn-primary">
+              Registrar empréstimo
+            </button>
+          </form>
+
+          <details open class="emprestimos-lista crud-list">
+            <summary>Empréstimos registrados</summary>
+
+            <div class="table-container">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Livro</th>
+                    <th>Leitor</th>
+                    <th>Empréstimo</th>
+                    <th>Devolução prevista</th>
+                    <th>Status</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+
+                <tbody id="tabelaEmprestimos">
+                  <tr>
+                    <td colspan="7">Carregando empréstimos...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </section>
+
+        <!-- GERENCIAMENTO DE LIVROS -->
+        <section class="card readers-section" id="gerenciarLivros">
+          <div class="readers-header">
+            <div>
+              <p class="dashboard-label">GERENCIAMENTO</p>
+              <h2>Cadastrar novo livro</h2>
+              <p>Adicione novos títulos ao acervo da biblioteca.</p>
+            </div>
+          </div>
+
+          <form id="formLivro" class="reader-form">
+            <div class="form-group">
+              <label for="tituloLivro">Título</label>
+              <input
+                type="text"
+                id="tituloLivro"
+                placeholder="Digite o título do livro"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="autorLivro">Autor</label>
+              <input
+                type="text"
+                id="autorLivro"
+                placeholder="Nome do autor"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="isbnLivro">ISBN</label>
+              <input
+                type="text"
+                id="isbnLivro"
+                placeholder="ISBN do livro"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="anoLivro">Ano de publicação</label>
+              <input
+                type="number"
+                id="anoLivro"
+                placeholder="Ex.: 2020"
+                min="1"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="categoriaLivro">Categoria</label>
+              <input
+                type="text"
+                id="categoriaLivro"
+                placeholder="Ex.: Romance"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+             <details class="cadastro-opcionais">
+
+    <summary>
+        Adicionar capa (opcional)
+
+        <svg class="ico chevron-down" aria-hidden="true">
+            <use href="#i-chevron-down" />
+        </svg>
+    </summary>
+
+    <div class="form-group">
+        <label for="imagemLivro">URL da capa</label>
+
+        <input
+            type="url"
+            id="imagemLivro"
+            placeholder="https://exemplo.com/capa.jpg"
+        />
+    </div>
+
+</details>
+
+            <button type="submit" class="btn-primary">Cadastrar livro</button>
+          </form>
+        </section>
+
+        <!-- CATÁLOGO -->
+        <section class="card works" id="catalogo">
+          <h2 class="section-title">Acervo da Biblioteca</h2>
+
+          <p class="section-sub">
+            Explore os livros cadastrados na biblioteca, consulte informações
+            sobre cada título e acompanhe sua disponibilidade para empréstimo.
+          </p>
+          <details open class="crud-list">
+            <summary>Livros cadastrados</summary>
+            <div>
+              <div class="catalog-search">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="m16 16 5 5" />
+                </svg>
+
+                <input
+                  type="search"
+                  id="pesquisaLivro"
+                  aria-label="Pesquisar livros"
+                  placeholder="Pesquisar por título, autor ou ISBN..."
+                  autocomplete="off"
+                />
+              </div>
+
+              <div class="catalog-filters">
+                <div class="catalog-filter">
+                  <label for="filtroDisponibilidade"> Disponibilidade </label>
+
+                  <select id="filtroDisponibilidade">
+                    <option value="todos">Todos os livros</option>
+                    <option value="disponiveis">Disponíveis</option>
+                    <option value="emprestados">Emprestados</option>
+                  </select>
+                </div>
+
+                <div class="catalog-filter">
+                  <label for="ordenacaoLivros"> Ordenar por </label>
+
+                  <select id="ordenacaoLivros">
+                    <option value="padrao">Ordem padrão</option>
+                    <option value="az">Título: A–Z</option>
+                    <option value="za">Título: Z–A</option>
+                    <option value="autor">Autor: A–Z</option>
+                    <option value="recentes">Mais recentes no acervo</option>
+                  </select>
+                </div>
+              </div>
+
+              <p
+                id="resultadoPesquisa"
+                class="search-results"
+                aria-live="polite"
+              ></p>
+
+              <div
+                class="tabs"
+                id="tabs"
+                aria-label="Categorias"
+                role="group"
+              ></div>
+
+              <div class="grid" id="bookGrid"></div>
+
+              <nav
+                id="paginacaoLivros"
+                class="catalog-pagination"
+                aria-label="Paginação do catálogo"
+              ></nav>
+            </div>
+          </details>
+        </section>
+      </main>
+    </div>
+    <dialog id="confirmacao">
+      <form method="dialog">
+        <h2>Confirmar ação</h2>
+        <p></p>
+        <div class="modal-actions">
+          <button value="no" autofocus>Cancelar</button
+          ><button value="yes" class="btn-primary">Confirmar</button>
+        </div>
+      </form>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <dialog id="modalEditarLeitor" class="modal-livro">
+      <div class="modal-content">
+        <h2>Editar leitor</h2>
+
+        <form id="formEditarLeitor">
+          <div class="form-group">
+            <label for="editarNome">Nome completo</label>
+            <input type="text" id="editarNome" required />
+          </div>
+
+          <div class="form-group">
+            <label for="editarEmail">E-mail</label>
+            <input type="email" id="editarEmail" required />
+          </div>
+
+          <div class="form-group">
+            <label for="editarTelefone">Telefone</label>
+            <input type="tel" id="editarTelefone" required />
+          </div>
+
+          <div class="modal-actions">
+            <button
+              type="button"
+              class="btn-outline"
+              onclick="document.getElementById('modalEditarLeitor').close()"
+            >
+              Cancelar
+            </button>
+
+            <button type="submit" class="btn-primary">Salvar alterações</button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+
+<dialog
+    id="modalLivro"
+    class="modal-livro"
+    oncancel="event.preventDefault(); fecharDetalhes();"
+>
+      <div class="modal-content">
+        <button
+          class="modal-close"
+          type="button"
+          onclick="fecharDetalhes()"
+          aria-label="Fechar detalhes"
+        >
+          &times;
+        </button>
+<div id="detalheCapa" class="scene" aria-hidden="true"></div>
+        <h2 id="detalheTitulo"></h2>
+
+        <p><strong>Autor:</strong> <span id="detalheAutor"></span></p>
+        <p><strong>Categoria:</strong> <span id="detalheCategoria"></span></p>
+
+        <p>
+          <strong>ISBN:</strong>
+          <span id="detalheISBN"></span>
+        </p>
+
+        <p>
+          <strong>Ano de publicação:</strong>
+          <span id="detalheAno"></span>
+        </p>
+
+        <div class="modal-status availability" id="detalheStatus">
+          <span class="availability-dot"></span>
+          <span id="detalheDisponibilidade"></span>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- MODAL DE EDIÇÃO DE LIVROS -->
+    <dialog id="modalEditarLivro" class="modal-livro">
+      <div class="modal-content">
+        <h2>Editar livro</h2>
+
+        <form id="formEditarLivro">
+          <div class="form-group">
+            <label for="editarTituloLivro">Título</label>
+            <input type="text" id="editarTituloLivro" required />
+          </div>
+
+          <div class="form-group">
+            <label for="editarAutorLivro">Autor</label>
+            <input type="text" id="editarAutorLivro" required />
+          </div>
+
+          <div class="form-group">
+            <label for="editarISBNLivro">ISBN</label>
+            <input type="text" id="editarISBNLivro" required />
+          </div>
+
+          <div class="form-group">
+            <label for="editarAnoLivro">Ano de publicação</label>
+            <input type="number" id="editarAnoLivro" min="1" required />
+          </div>
+
+          <div class="form-group">
+            <label for="editarCategoriaLivro">Categoria</label>
+            <input type="text" id="editarCategoriaLivro" required />
+          </div>
+
+<details class="cadastro-opcionais">
+
+    <summary>
+        Alterar capa (opcional)
+
+        <svg class="ico chevron-down" aria-hidden="true">
+            <use href="#i-chevron-down" />
+        </svg>
+    </summary>
+
+    <div class="form-group">
+        <label for="editarImagemLivro">URL da capa</label>
+
+        <input
+            type="url"
+            id="editarImagemLivro"
+            placeholder="https://exemplo.com/capa.jpg"
+        />
+    </div>
+
+</details>
+        
+
+          <div class="modal-actions">
+            <button
+              type="button"
+              class="btn-outline"
+              onclick="document.getElementById('modalEditarLivro').close()"
+            >
+              Cancelar
+            </button>
+
+            <button type="submit" class="btn-primary">Salvar alterações</button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+
+    <!-- MODAL DE EDIÇÃO DE EMPRÉSTIMOS -->
+    <dialog id="modalEditarEmprestimo" class="modal-livro">
+      <div class="modal-content">
+        <h2>Editar empréstimo</h2>
+
+        <form id="formEditarEmprestimo">
+          <div class="form-group">
+            <label for="editarLivroEmprestimo">Livro</label>
+            <select id="editarLivroEmprestimo" required>
+              <option value="">Selecione um livro</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="editarLeitorEmprestimo">Leitor</label>
+            <select id="editarLeitorEmprestimo" required>
+              <option value="">Selecione um leitor</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="editarDataEmprestimo">Data do empréstimo</label>
+            <input type="date" id="editarDataEmprestimo" required />
+          </div>
+
+          <div class="form-group">
+            <label for="editarDataPrevista">Devolução prevista</label>
+            <input type="date" id="editarDataPrevista" required />
+          </div>
+
+          <div class="modal-actions">
+            <button
+              type="button"
+              class="btn-outline"
+              onclick="document.getElementById('modalEditarEmprestimo').close()"
+            >
+              Cancelar
+            </button>
+
+            <button type="submit" class="btn-primary">Salvar alterações</button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+    <dialog id="modalAcesso">
+
+  <div class="acesso-marca">
+    <img src="/frontend/marca.svg" alt="" width="42" height="42">
+    Librix
+  </div>
+
+  <h2 id="tituloAcesso">Como deseja acessar?</h2>
+
+  <div id="escolherAcesso">
+
+    <button
+      id="acessoDemo"
+      type="button"
+      class="btn-primary acesso-opcao"
+    >
+      <strong>Experimentar demonstração</strong>
+      <small>Explore o sistema com dados fictícios.</small>
+    </button>
+
+    <button
+      id="acessoAdmin"
+      type="button"
+      class="btn-outline acesso-opcao"
+    >
+      <strong>Acesso administrativo</strong>
+      <small>Gerencie seu acervo com segurança.</small>
+    </button>
+
+  </div>
+
+  <form id="loginLibrix" hidden>
+
+    <div class="form-group">
+      <label for="usuarioLibrix">Usuário</label>
+
+      <input
+        id="usuarioLibrix"
+        autocomplete="username"
+        value="admin"
+        required
+      >
+    </div>
+
+    <div class="form-group">
+      <label for="senhaLibrix">Senha</label>
+
+      <input
+        id="senhaLibrix"
+        type="password"
+        autocomplete="current-password"
+        required
+      >
+    </div>
+
+    <p id="erroLogin" role="alert" hidden></p>
+
+    <div class="modal-actions">
+      <button id="voltarAcesso" type="button">
+        Voltar
+      </button>
+
+      <button id="entrarLibrix" type="submit" class="btn-primary">
+        Entrar
+      </button>
+    </div>
+
+  </form>
+
+  <button
+    id="cancelarAcesso"
+    type="button"
+    style="margin-top: 18px; width: 100%"
+  >
+    Cancelar
+  </button>
+
+</dialog>
+  </body>
+</html>

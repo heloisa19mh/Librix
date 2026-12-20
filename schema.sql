@@ -4,8 +4,10 @@ CREATE TABLE livro (
     autor VARCHAR(120) NOT NULL,
     isbn VARCHAR(13),
     ano_publicacao INTEGER CHECK (ano_publicacao > 0),
-    categoria VARCHAR(60)
+    categoria VARCHAR(60),
+    imagem TEXT
 );
+
 
 CREATE TABLE leitor (
     id_leitor INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,

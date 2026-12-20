@@ -1,0 +1,565 @@
+/* ========================================
+   ETAPA 15 — FLOATING GLASS SIDEBAR
+   ======================================== */
+
+#app {
+  --largura-menu: 96px;
+
+  --menu-glass: linear-gradient(
+    145deg,
+    #FBE38E27,
+    #3A2218B8
+  );
+
+  --menu-edge: #FBE38E60;
+  --menu-ink: #FBE38E;
+  --menu-hover: #FBE38E1F;
+
+  display: grid;
+
+  grid-template-columns:
+    var(--largura-menu) minmax(0, 1fr);
+
+  grid-template-rows: 1fr;
+
+  transition: grid-template-columns
+    0.38s cubic-bezier(0.2, 0.6, 0.3, 1);
+}
+
+#app.menu-aberto {
+  --largura-menu: 270px;
+}
+
+/* Vidro no tema claro */
+
+:root[data-theme="light"] #app {
+  --menu-glass: linear-gradient(
+    145deg,
+    #FFF2C5D9,
+    #FBE38E99
+  );
+
+  --menu-edge: #3A22184D;
+  --menu-ink: #3A2218;
+  --menu-hover: #3A221812;
+}
+
+/* Estrutura flutuante */
+
+#app .menu-shell {
+  grid-column: 1;
+  grid-row: 1;
+
+  position: sticky;
+  top: 18px;
+
+  align-self: start;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  min-width: 0;
+
+  margin: 18px 8px 18px 16px;
+
+  z-index: 5;
+}
+
+/* Superfícies de vidro */
+
+#app .app-toolbar,
+#menuLateral #menuPrincipal,
+#menuLateral .menu-tema {
+  background: var(--menu-glass);
+
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+
+  border: 1px solid var(--menu-edge);
+  border-radius: 20px;
+
+  box-shadow:
+    inset 0 1px 1px #FFFFFF29,
+    0 8px 24px var(--shadow);
+
+  color: var(--menu-ink);
+}
+
+/* Cartão superior */
+
+#app .app-toolbar {
+  position: relative;
+  display: block;
+
+  padding: 0;
+
+  min-width: 0;
+  overflow: hidden;
+}
+
+#app .app-toolbar #menuToggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  position: relative;
+
+  width: 100%;
+  height: 64px;
+
+  padding: 10px;
+  gap: 0;
+
+  background: transparent;
+  border: 0;
+  border-radius: 20px;
+
+  color: var(--menu-ink);
+  box-shadow: none;
+}
+
+#menuToggle .menu-marca {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+}
+
+#menuToggle .menu-nome {
+  font-size: 20px;
+  font-weight: 600;
+
+  color: var(--menu-ink);
+
+  white-space: nowrap;
+  overflow: hidden;
+
+  max-width: 0;
+  opacity: 0;
+
+  transition:
+    max-width 0.38s var(--ease),
+    opacity 0.2s;
+}
+
+#menuToggle .menu-seta {
+  position: absolute;
+  right: 3px;
+  top: 50%;
+
+  width: 15px;
+  height: 15px;
+
+  transform: translateY(-50%) rotate(-90deg);
+
+  transition: transform 0.35s var(--ease);
+}
+
+/* Cartão superior expandido */
+
+#app.menu-aberto .app-toolbar #menuToggle {
+  justify-content: flex-start;
+  gap: 10px;
+}
+
+#app.menu-aberto .menu-nome {
+  max-width: 150px;
+  opacity: 1;
+}
+
+#app.menu-aberto .menu-seta {
+  position: static;
+
+  margin-left: auto;
+
+  transform: rotate(90deg);
+}
+
+/* Logo correspondente ao tema */
+
+:root:not([data-theme="light"])
+#app .app-toolbar img.menu-marca {
+  content: url("/frontend/marca.svg?v=glass15");
+}
+
+:root[data-theme="light"]
+#app .app-toolbar img.menu-marca {
+  content: url("/frontend/marca-cacau.svg?v=glass15");
+}
+
+/* Estrutura lateral */
+
+#app #menuLateral {
+  position: static;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  width: 100%;
+  height: auto;
+  min-width: 0;
+
+  max-height: calc(100dvh - 105px);
+
+  padding: 0 1px 8px;
+
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  scrollbar-width: thin;
+
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* Cartão de navegação */
+
+#menuLateral #menuPrincipal {
+  position: static;
+
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+
+  width: 100%;
+  height: auto;
+  max-height: none;
+
+  padding: 7px;
+
+  overflow: hidden;
+
+  opacity: 1;
+  transform: none;
+}
+
+#menuLateral #menuPrincipal a {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex-wrap: nowrap;
+
+  height: 44px;
+  min-height: 44px;
+
+  margin: 2px 0;
+
+  padding: 0;
+  gap: 0;
+
+  border: 1px solid transparent;
+  border-radius: 12px;
+
+  background: transparent;
+
+  color: var(--menu-ink);
+
+  overflow: hidden;
+
+  transition:
+    background 0.25s,
+    border-color 0.25s,
+    transform 0.2s;
+}
+
+#menuLateral #menuPrincipal a .ico {
+  width: 21px;
+  height: 21px;
+
+  flex-shrink: 0;
+
+  color: currentColor;
+}
+
+/* Nomes escondidos no menu compacto */
+
+.menu-texto {
+  max-width: 0;
+
+  white-space: nowrap;
+  overflow: hidden;
+
+  opacity: 0;
+
+  transition:
+    max-width 0.35s var(--ease),
+    opacity 0.2s;
+}
+
+/* Nomes revelados ao expandir */
+
+#app.menu-aberto #menuPrincipal a {
+  justify-content: flex-start;
+
+  padding: 10px;
+  gap: 12px;
+}
+
+#app.menu-aberto .menu-texto {
+  max-width: 180px;
+  opacity: 1;
+}
+
+/* Interações */
+
+#menuLateral #menuPrincipal a:hover {
+  background: var(--menu-hover);
+  border-color: var(--menu-edge);
+
+  color: var(--menu-ink);
+}
+
+#menuLateral #menuPrincipal a[aria-current] {
+  background: var(--eletrico);
+  border-color: var(--eletrico);
+
+  color: #FFFFFF;
+
+  box-shadow:
+    0 4px 12px #255BFF26;
+}
+
+/* Separador */
+
+.menu-divisor {
+  height: 1px;
+
+  margin: 8px 5px;
+
+  background: var(--menu-edge);
+}
+
+/* Cartão do tema */
+
+#menuLateral .menu-tema {
+  flex-shrink: 0;
+
+  padding: 6px;
+}
+
+#menuLateral #themeToggle {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+
+  margin: 0;
+  padding: 7px 2px;
+
+  gap: 0;
+
+  background: transparent;
+  border: 0;
+
+  color: var(--menu-ink);
+}
+
+#menuLateral #themeToggle .theme-label {
+  max-width: 0;
+
+  opacity: 0;
+
+  white-space: nowrap;
+  overflow: hidden;
+
+  color: var(--menu-ink);
+
+  transition:
+    max-width 0.35s,
+    opacity 0.2s;
+}
+
+#menuLateral #themeToggle .theme-track {
+  flex-shrink: 0;
+}
+
+#app.menu-aberto #themeToggle {
+  justify-content: space-between;
+
+  padding: 7px 8px;
+  gap: 10px;
+}
+
+#app.menu-aberto #themeToggle .theme-label {
+  max-width: 140px;
+  opacity: 1;
+}
+
+/* Centralização dinâmica */
+
+#views {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+/* ========================================
+   MOBILE E TABLETS
+   ======================================== */
+
+@media (max-width: 990px) {
+  #app {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 80px 1fr;
+  }
+
+  #app .menu-shell {
+    grid-column: 1;
+    grid-row: 1;
+
+    position: sticky;
+    top: 0;
+
+    margin: 8px 12px;
+  }
+
+  #app .app-toolbar #menuToggle {
+    justify-content: flex-start;
+    gap: 10px;
+  }
+
+  #menuToggle .menu-nome {
+    max-width: 150px;
+    opacity: 1;
+  }
+
+  #app #menuToggle .menu-seta {
+    position: static;
+
+    width: 22px;
+    height: 22px;
+
+    margin-left: auto;
+
+    transform: none;
+  }
+
+  #app #menuLateral {
+    position: absolute;
+
+    top: calc(100% + 10px);
+    left: 0;
+
+    width: min(270px, calc(100vw - 24px));
+
+    max-height: calc(100dvh - 95px);
+
+    visibility: hidden;
+    opacity: 0;
+
+    pointer-events: none;
+
+    transform: translateY(-10px) scale(0.96);
+    transform-origin: top left;
+
+    transition:
+      opacity 0.25s,
+      transform 0.32s var(--ease),
+      visibility 0s 0.32s;
+  }
+
+  #app.menu-aberto #menuLateral {
+    visibility: visible;
+    opacity: 1;
+
+    pointer-events: auto;
+
+    transform: none;
+    transition-delay: 0s;
+  }
+
+  #views {
+    grid-column: 1;
+    grid-row: 2;
+  }
+}
+/* REFINAMENTO DO FLOATING GLASS */
+
+#app {
+  --menu-glass: linear-gradient(
+    145deg,
+    #FBE38E30,
+    #3A221871
+  );
+}
+
+:root[data-theme="light"] #app {
+  --menu-glass: linear-gradient(
+    145deg,
+    #FFF2C5B3,
+    #FBE38E66
+  );
+}
+
+#app .app-toolbar,
+#menuLateral #menuPrincipal,
+#menuLateral .menu-tema {
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+
+  box-shadow:
+    inset 0 1px 2px #FFFFFF55,
+    inset 1px 0 1px #FBE38E30,
+    0 10px 25px var(--shadow);
+}
+
+/* INTERRUPTOR — NOVA PALETA */
+
+#menuLateral #themeToggle[aria-checked="true"]
+.theme-track {
+  background: #255BFF;
+  border-color: #255BFF;
+
+  box-shadow: 0 0 10px #255BFF40;
+}
+
+#menuLateral #themeToggle[aria-checked="false"]
+.theme-track {
+  background: #A58C68;
+  border-color: var(--menu-edge);
+
+  box-shadow: none;
+}
+/* SETA FLUTUANTE DE EXPANSÃO */
+
+#menuToggle .menu-seta {
+  width: 21px;
+  height: 21px;
+
+  padding: 3px;
+
+  border-radius: 50%;
+  border: 1px solid var(--menu-edge);
+
+  background: var(--menu-hover);
+  color: var(--menu-ink);
+}
+
+#app.menu-aberto .menu-seta {
+  width: 26px;
+  height: 26px;
+}
+
+#menuToggle:hover .menu-seta {
+  background: var(--eletrico);
+  color: #FFFFFF;
+  border-color: var(--eletrico);
+}
+
+/* Evita sobreposição com a logo */
+
+@media (min-width: 991px) {
+  #app:not(.menu-aberto) .menu-marca {
+    transform: translateX(-5px);
+  }
+}

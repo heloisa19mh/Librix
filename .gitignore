@@ -1,12 +1,10 @@
-
 # Ambiente virtual
 .venv/
+venv/
 
-# Variaveis de ambiente e segredos
+# Variaveis de ambiente
 .env
 .env.*
-
-# Permitir o modelo de configuração
 !.env.example
 
 # Arquivos temporarios do Python
@@ -23,3 +21,12 @@ main_backup.txt
 
 # Cache de testes
 .pytest_cache/
+
+#Cache do Python
+__pycache__/
+*.pyc
+*.pyo
+
+#Backups
+*.sql.bak
+*.dump 

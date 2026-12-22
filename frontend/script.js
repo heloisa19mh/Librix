@@ -259,37 +259,6 @@ function carregarCapa(livro, frente) {
 
     tentarCapa(0);
 }
-  function tentarCapa(indice) {
-    if (indice >= urls.length) return;
-
-    const url = urls[indice];
-    const imagem = new Image();
-
-    imagem.onload = () => {
-      if (imagem.naturalWidth < 20 || imagem.naturalHeight < 20) {
-        tentarCapa(indice + 1);
-        return;
-      }
-
-      frente.style.backgroundImage = `url(${JSON.stringify(url)})`;
-
-      frente.style.backgroundSize = "contain";
-      frente.style.backgroundColor = "#081425";
-      frente.style.backgroundPosition = "center";
-      frente.style.backgroundRepeat = "no-repeat";
-
-      frente.replaceChildren();
-    };
-
-    imagem.onerror = () => {
-      tentarCapa(indice + 1);
-    };
-
-    imagem.src = url;
-  }
-
-  tentarCapa(0);
-
 
 function livroHTML(l, grande = false) {
   return `

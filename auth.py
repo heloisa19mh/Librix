@@ -1,15 +1,24 @@
 import os
 import secrets
-import time
+import hashlib
 
-from collections import deque
-from threading import Lock
+from contextlib import contextmanager
+
+import psycopg
 
 from dotenv import load_dotenv
-from fastapi import APIRouter, HTTPException, Request
-from fastapi import Response, Depends, Header
+from fastapi import (
+    APIRouter,
+    HTTPException,
+    Request,
+    Response,
+    Depends,
+    Header
+)
 from pydantic import BaseModel, Field, SecretStr
 from pwdlib import PasswordHash
+
+from database import conectar
 
 load_dotenv()
 
@@ -30,9 +39,7 @@ COOKIE_SEGURO = (
 
 password_hash = PasswordHash.recommended()
 
-sessoes = {}
-tentativas = deque()
-lock = Lock()
+SEM_CACHE = {"Cache-Control": "no-store"}
 
 
 class Login(BaseModel):
@@ -40,40 +47,60 @@ class Login(BaseModel):
     senha: SecretStr = Field(min_length=1, max_length=256)
 
 
+@contextmanager
+def banco_auth():
+    try:
+        with conectar() as conexao:
+            yield conexao
+
+    except psycopg.Error as erro:
+        print("Erro no banco de autenticação:", type(erro).__name__)
+
+        raise HTTPException(
+            status_code=503,
+            detail="Autenticação temporariamente indisponível",
+            headers=SEM_CACHE
+        ) from None
+
+
+def hash_token(token):
+    return hashlib.sha256(token.encode()).hexdigest()
+
+
 def sessao_atual(request: Request):
     token = request.cookies.get(COOKIE)
-    
-    print("Cookie recebido:", bool(token))
-    print("Cookie seguro:", COOKIE_SEGURO)
-    print("Sessões armazenadas:", len(sessoes))
-    print("Sessão reconhecida:", bool(token and token in sessoes))
 
     if not token:
         return None
 
-    with lock:
-        sessao = sessoes.get(token)
+    with banco_auth() as conexao:
+        sessao = conexao.execute(
+            """
+            SELECT csrf, expira
+            FROM auth_sessao
+            WHERE token_hash = %s
+            AND expira > CURRENT_TIMESTAMP
+            """,
+            (hash_token(token),)
+        ).fetchone()
 
-        if not sessao:
-            return None
+    if not sessao:
+        return None
 
-        if sessao["expira"] <= time.monotonic():
-            sessoes.pop(token, None)
-            return None
+    return {
+        "csrf": sessao[0],
+        "expira": sessao[1]
+    }
 
-        return sessao
 
-
-def exigir_admin(
-    request: Request,
-    response: Response
-):
+def exigir_admin(request: Request, response: Response):
     sessao = sessao_atual(request)
 
     if not sessao:
         raise HTTPException(
             status_code=401,
-            detail="Acesso administrativo necessário"
+            detail="Acesso administrativo necessário",
+            headers=SEM_CACHE
         )
 
     if request.method not in ("GET", "HEAD", "OPTIONS"):
@@ -85,12 +112,49 @@ def exigir_admin(
         ):
             raise HTTPException(
                 status_code=403,
-                detail="Requisição não autorizada"
+                detail="Requisição não autorizada",
+                headers=SEM_CACHE
             )
 
     response.headers["Cache-Control"] = "no-store"
 
     return sessao
+
+
+def registrar_tentativa():
+    with banco_auth() as conexao:
+        conexao.execute(
+            "SELECT pg_advisory_xact_lock(112233, 1)"
+        )
+
+        conexao.execute(
+            """
+            DELETE FROM auth_tentativa
+            WHERE criada_em <=
+                clock_timestamp() - INTERVAL '60 seconds'
+            """
+        )
+
+        quantidade = conexao.execute(
+            "SELECT COUNT(*) FROM auth_tentativa"
+        ).fetchone()[0]
+
+        if quantidade >= 8:
+            raise HTTPException(
+                status_code=429,
+                detail="Muitas tentativas. Aguarde um minuto.",
+                headers={
+                    "Cache-Control": "no-store",
+                    "Retry-After": "60"
+                }
+            )
+
+        conexao.execute(
+            """
+            INSERT INTO auth_tentativa (criada_em)
+            VALUES (clock_timestamp())
+            """
+        )
 
 
 @router.post("/login")
@@ -101,37 +165,31 @@ def login(
     x_librix_request: str = Header(...)
 ):
     if x_librix_request != "1":
-        raise HTTPException(status_code=403)
+        raise HTTPException(
+            status_code=403,
+            headers=SEM_CACHE
+        )
 
     if not ADMIN_USER or not ADMIN_PASSWORD_HASH:
         raise HTTPException(
             status_code=503,
-            detail="Autenticação não configurada"
+            detail="Autenticação não configurada",
+            headers=SEM_CACHE
         )
 
-    agora = time.monotonic()
-
-    with lock:
-        while tentativas and tentativas[0] <= agora - 60:
-            tentativas.popleft()
-
-        if len(tentativas) >= 8:
-            raise HTTPException(
-                status_code=429,
-                detail="Muitas tentativas. Aguarde um minuto."
-            )
-
-        tentativas.append(agora)
+    registrar_tentativa()
 
     try:
         senha_valida = password_hash.verify(
             dados.senha.get_secret_value(),
             ADMIN_PASSWORD_HASH
         )
+
     except Exception:
         raise HTTPException(
             status_code=503,
-            detail="Autenticação indisponível"
+            detail="Autenticação indisponível",
+            headers=SEM_CACHE
         ) from None
 
     usuario_valido = secrets.compare_digest(
@@ -142,26 +200,65 @@ def login(
     if not usuario_valido or not senha_valida:
         raise HTTPException(
             status_code=401,
-            detail="Usuário ou senha incorretos"
+            detail="Usuário ou senha incorretos",
+            headers=SEM_CACHE
         )
 
     token = secrets.token_urlsafe(32)
     csrf = secrets.token_urlsafe(32)
 
-    with lock:
-        for chave in list(sessoes):
-            if sessoes[chave]["expira"] <= time.monotonic():
-                sessoes.pop(chave, None)
+    with banco_auth() as conexao:
+        conexao.execute(
+            "SELECT pg_advisory_xact_lock(112233, 2)"
+        )
 
-        sessoes.pop(request.cookies.get(COOKIE), None)
+        conexao.execute(
+            """
+            DELETE FROM auth_sessao
+            WHERE expira <= CURRENT_TIMESTAMP
+            """
+        )
 
-        if len(sessoes) >= 20:
-            sessoes.pop(next(iter(sessoes)))
+        token_anterior = request.cookies.get(COOKIE)
 
-        sessoes[token] = {
-            "csrf": csrf,
-            "expira": time.monotonic() + DURACAO_SESSAO
-        }
+        if token_anterior:
+            conexao.execute(
+                """
+                DELETE FROM auth_sessao
+                WHERE token_hash = %s
+                """,
+                (hash_token(token_anterior),)
+            )
+
+        conexao.execute(
+            """
+            DELETE FROM auth_sessao
+            WHERE token_hash IN (
+                SELECT token_hash
+                FROM auth_sessao
+                ORDER BY criada_em DESC, token_hash DESC
+                OFFSET 19
+            )
+            """
+        )
+
+        conexao.execute(
+            """
+            INSERT INTO auth_sessao
+                (token_hash, csrf, expira)
+            VALUES (
+                %s,
+                %s,
+                CURRENT_TIMESTAMP
+                    + (%s * INTERVAL '1 second')
+            )
+            """,
+            (
+                hash_token(token),
+                csrf,
+                DURACAO_SESSAO
+            )
+        )
 
     response.set_cookie(
         key=COOKIE,
@@ -205,8 +302,17 @@ def logout(
     response: Response,
     sessao=Depends(exigir_admin)
 ):
-    with lock:
-        sessoes.pop(request.cookies.get(COOKIE), None)
+    token = request.cookies.get(COOKIE)
+
+    if token:
+        with banco_auth() as conexao:
+            conexao.execute(
+                """
+                DELETE FROM auth_sessao
+                WHERE token_hash = %s
+                """,
+                (hash_token(token),)
+            )
 
     response.delete_cookie(
         key=COOKIE,
@@ -215,5 +321,7 @@ def logout(
         secure=COOKIE_SEGURO,
         samesite="strict"
     )
+
+    response.headers["Cache-Control"] = "no-store"
 
     return {"autenticado": False}

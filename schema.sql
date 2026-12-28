@@ -46,3 +46,21 @@ CREATE TABLE emprestimo (
 CREATE UNIQUE INDEX idx_emprestimo_livro_aberto
 ON emprestimo (id_livro)
 WHERE data_devolucao IS NULL;
+
+CREATE TABLE IF NOT EXISTS auth_sessao (
+    token_hash VARCHAR(64) PRIMARY KEY,
+    csrf TEXT NOT NULL,
+    criada_em TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    expira TIMESTAMPTZ NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_auth_sessao_expira
+ON auth_sessao (expira);
+
+CREATE TABLE IF NOT EXISTS auth_tentativa (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    criada_em TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_auth_tentativa_criada_em
+ON auth_tentativa (criada_em);

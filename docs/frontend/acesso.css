@@ -1,0 +1,88 @@
+/* Seleção de acesso e login */
+
+#modalAcesso {
+  width: min(92%, 460px);
+  padding: 32px;
+  border-radius: 24px;
+  background: linear-gradient(145deg, var(--middle), var(--surface));
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+#modalAcesso::backdrop {
+  background: #0007;
+  backdrop-filter: blur(12px);
+}
+
+.acesso-marca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  color: var(--title);
+  font-size: 24px;
+  font-weight: 600;
+}
+
+#escolherAcesso {
+  display: grid;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.acesso-opcao {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  padding: 18px;
+  gap: 6px;
+  border-radius: 14px;
+  text-align: left;
+  white-space: normal;
+}
+
+.acesso-opcao strong {
+  font-size: 16px;
+}
+
+.acesso-opcao small {
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+#loginLibrix .form-group {
+  margin: 18px 0;
+}
+
+#loginLibrix input {
+  width: 100%;
+}
+
+#erroLogin {
+  color: var(--bad);
+  font-size: 13px;
+}
+
+.acesso-sessao {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.acesso-sessao span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+#modoAcesso.modo-demo {
+    background: #255BFF;
+    color: #FFFFFF;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+}

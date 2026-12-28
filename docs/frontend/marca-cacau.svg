@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 100 100">
+
+  <defs>
+  <linearGradient id="a" x2=".9" y2=".7">
+    <stop stop-color="#986A49"/>
+    <stop offset=".45" stop-color="#68432F"/>
+    <stop offset="1" stop-color="#3A2218"/>
+  </linearGradient>
+
+  <linearGradient id="b" x2=".42" y2="1">
+    <stop stop-color="#795036"/>
+    <stop offset=".5" stop-color="#3A2218"/>
+    <stop offset="1" stop-color="#25140E"/>
+  </linearGradient>
+
+  <linearGradient id="c" x2=".9" y2="1">
+    <stop stop-color="#3A2218"/>
+    <stop offset=".58" stop-color="#68432F"/>
+    <stop offset="1" stop-color="#986A49"/>
+  </linearGradient>
+</defs>
+
+  <path fill="url(#a)"
+        d="M1 97V26Q3 3 30 1Q32 1 32 3V84Z"/>
+
+  <path fill="url(#b)"
+        d="M35 74V49Q36 23 85 9Q88 8 88 11V64Z"/>
+
+  <path fill="url(#a)"
+        d="M35 73Q46 35 96 29Q99 29 99 32V67Q68 49 35 73"/>
+
+  <path fill="url(#c)"
+        d="M35 73Q64 46 99 60V67Q69 52 35 73M1 97Q19 76 42 76H93Q97 76 96 81Q92 99 72 99H4Q2 99 1 97"/>
+
+</svg>

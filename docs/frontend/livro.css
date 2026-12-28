@@ -1,0 +1,145 @@
+.scene {
+  perspective: 1200px;
+}
+
+.book {
+  --w: 130px;
+  --h: 186px;
+  --d: 28px;
+  --c1: #ff4f1f;
+  --c2: #b8320f;
+  position: relative;
+  width: var(--w);
+  height: var(--h);
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx, -8deg)) rotateY(var(--ry, -28deg));
+  transition: transform 0.6s var(--ease);
+}
+.book.big {
+  --w: 190px;
+  --h: 272px;
+  --d: 44px;
+}
+.book-card:hover .book {
+  --ry: -12deg;
+  --rx: -4deg;
+}
+
+.face {
+  position: absolute;
+}
+
+.front {
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 14% 12% 12% 16%;
+  color: #fff;
+  background: linear-gradient(135deg, var(--c1), var(--c2));
+  background-size: cover;
+  background-position: center;
+  border-radius: 2px 6px 6px 2px;
+  transform: translateZ(calc(var(--d) / 2));
+  overflow: hidden;
+}
+/* sulco da lombada na capa */
+.front::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 7%;
+  width: 3%;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.25),
+    rgba(255, 255, 255, 0.18)
+  );
+}
+/* brilho */
+.front::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0.22),
+    transparent 45%
+  );
+  pointer-events: none;
+}
+.c-author {
+  position: relative;
+  font-size: calc(var(--w) * 0.062);
+  font-weight: 400;
+  opacity: 0.9;
+}
+.c-title {
+  position: relative;
+  font-size: calc(var(--w) * 0.135);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.c-orb {
+  position: absolute;
+  right: -18%;
+  bottom: 18%;
+  width: 62%;
+  aspect-ratio: 1;
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 50%;
+}
+
+.back {
+  inset: 0;
+  background: var(--c2);
+  border-radius: 6px 2px 2px 6px;
+  transform: rotateY(180deg) translateZ(calc(var(--d) / 2));
+}
+.spine {
+  top: 0;
+  left: calc((var(--w) - var(--d)) / 2);
+  width: var(--d);
+  height: 100%;
+  background: linear-gradient(90deg, var(--c2), var(--c1));
+  filter: brightness(0.85);
+  transform: rotateY(-90deg) translateZ(calc(var(--w) / 2));
+}
+.pages {
+  top: 1.5%;
+  left: calc((var(--w) - var(--d)) / 2);
+  width: var(--d);
+  height: 97%;
+  background: repeating-linear-gradient(90deg, #f4efe4 0 2px, #d9d2c2 2px 3px);
+  transform: rotateY(90deg) translateZ(calc(var(--w) / 2 - 1px));
+}
+.top {
+  left: 1.5%;
+  top: calc((var(--h) - var(--d)) / 2);
+  width: 97%;
+  height: var(--d);
+  background: repeating-linear-gradient(0deg, #f4efe4 0 2px, #d9d2c2 2px 3px);
+  transform: rotateX(90deg) translateZ(calc(var(--h) / 2 - 1px));
+}
+
+.front.capa-carregada {
+    background: var(--secondary, #3A2218);
+}
+
+.front .imagem-capa {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    filter: none;
+    pointer-events: none;
+}
+
+.front.capa-carregada::before,
+.front.capa-carregada::after {
+    z-index: 1;
+}

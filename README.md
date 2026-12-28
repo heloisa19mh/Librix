@@ -133,7 +133,7 @@ com elementos modernos de design.
 | Versionamento | Git e GitHub |
 | Desenvolvimento | VS Code e pgAdmin 4 |
 
-## Arquitetura
+## Arquitetura full-stack
 
 ```mermaid
 flowchart TD
@@ -147,6 +147,11 @@ flowchart TD
     E --> G
     F --> G
 ```
+### Arquitetura da demonstração online
+
+A demonstração publicada no GitHub Pages funciona exclusivamente
+no navegador, utilizando JavaScript e SessionStorage para simular
+as operações do sistema, sem depender do back-end ou do PostgreSQL.
 
 ## Banco de dados
 
@@ -279,6 +284,10 @@ python -m uvicorn main:app --reload
 
 ```text
 Librix/
+├── docs/
+│   ├── index.html
+│   ├── frontend/
+│   └── .nojekyll
 ├── frontend/
 │   ├── index.html
 │   ├── style.css

@@ -1,66 +1,202 @@
-## Librix
+<div align="center">
+  <img src="frontend/marca.svg" width="100" alt="Logo Librix">
 
-API REST para gerenciamento de bibliotecas, desenvolvida com Python, FastAPI e PostgreSQL.
+  # Librix
+
+  **Sistema de Gestão de Bibliotecas**
+
+  Seu acervo, conectado em um só lugar.
+
+  ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+  ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+  ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
+  ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+  ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+  ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+</div>
+
+---
 
 ## Sobre o projeto
 
-O Librix é um sistema de gerenciamento de bibliotecas que permite cadastrar livros e leitores, registrar empréstimos e devoluções, consultar livros disponíveis e identificar empréstimos atrasados.
+O Librix é um sistema full-stack desenvolvido para modernizar
+o gerenciamento de bibliotecas, centralizando o controle de
+acervos, leitores, empréstimos e devoluções em uma interface
+intuitiva, responsiva e interativa.
 
-O projeto foi desenvolvido para aplicar conceitos de desenvolvimento back-end, APIs REST, bancos de dados relacionais e regras de negócio.
+O projeto integra desenvolvimento front-end, APIs REST,
+bancos de dados relacionais, autenticação, segurança,
+modelagem de dados e princípios de UI/UX.
 
 ## Funcionalidades
 
-### Livros
-- Cadastrar livros
-- Listar livros
-- Buscar livros por ID
-- Atualizar informações
-- Excluir livros
-- Consultar livros disponíveis
+### Painel administrativo
 
-### Leitores
-- Cadastrar leitores
-- Listar leitores
-- Buscar leitores por ID
-- Atualizar informações
-- Excluir leitores
+- Indicadores de livros cadastrados.
+- Livros disponíveis e emprestados.
+- Leitores cadastrados.
+- Empréstimos ativos.
+- Devoluções realizadas.
+- Empréstimos atrasados.
 
-### Empréstimos
-- Registrar empréstimos
-- Listar empréstimos
-- Buscar empréstimos por ID
-- Registrar devoluções
-- Consultar empréstimos atrasados
+### Gerenciamento de livros
 
-##  Tecnologias utilizadas
+- Cadastro, consulta, edição e exclusão.
+- ISBN, autoria, categoria e ano de publicação.
+- Exibição de capas.
+- Controle automático de disponibilidade.
 
-- Python
-- FastAPI
-- PostgreSQL
-- Psycopg 3
-- Pydantic
-- Uvicorn
-- python-dotenv
-- Swagger UI
-- Visual Studio Code
-- pgAdmin 4
+### Catálogo
 
-## Regras de funcionalidade:
+- Pesquisa por título, autor ou ISBN.
+- Filtros por categoria e disponibilidade.
+- Ordenação e paginação.
+- Visualização de detalhes dos livros.
 
-- Um livro não pode possuir dois empréstimos em aberto simultaneamente.
-- Um empréstimo deve possuir uma data prevista posterior à data de empréstimo.
-- A data de devolução não pode ser anterior à data do empréstimo.
-- Um empréstimo já devolvido não pode ser devolvido novamente.
+### Gerenciamento de leitores
+
+- Cadastro, consulta, edição e exclusão.
+- Gerenciamento das informações dos leitores.
+- Integração com o sistema de empréstimos.
+
+### Empréstimos e devoluções
+
+- Registro e acompanhamento de empréstimos.
+- Controle de prazos.
+- Identificação de atrasos.
+- Registro de devoluções.
+- Atualização automática da disponibilidade do acervo.
+
+### Autenticação
+
+- Acesso administrativo protegido.
+- Senhas protegidas por hash.
+- Sessões persistidas no PostgreSQL.
+- Cookies HttpOnly.
+- Proteção CSRF.
+- Limitação de tentativas de login.
+
+### Modo demonstração
+
+Ambiente interativo para explorar as funcionalidades do
+Librix utilizando dados fictícios, sem modificar os registros
+do banco administrativo.
+
+---
+
+##  Interface e experiência do usuário
+
+O Librix possui identidade visual própria inspirada na
+estética de cafeterias, combinando uma interface acolhedora
+com elementos modernos de design.
+
+| Cor | Identidade |
+|---|---|
+| `#FBE38E` | Amarelo manteiga |
+| `#3A2218` | Cacau escuro |
+| `#255BFF` | Azul elétrico |
+
+### Diferenciais de UI/UX
+
+- Temas claro e escuro.
+- Menu lateral retrátil.
+- Layout responsivo.
+- Microinterações e animações.
+- Feedback visual de ações.
+- Indicadores animados.
+- Transições entre telas.
+- Formulários e modais interativos.
+
+---
+
+## Tecnologias
+
+| Camada | Tecnologias |
+|---|---|
+| Front-end | HTML5, CSS3 e JavaScript |
+| Back-end | Python e FastAPI |
+| Banco de dados | PostgreSQL |
+| Conexão com banco | Psycopg 3 |
+| Validação de dados | Pydantic |
+| Autenticação | pwdlib e Argon2 |
+| Servidor ASGI | Uvicorn |
+| Configurações | python-dotenv |
+| Documentação | Swagger UI |
+| Versionamento | Git e GitHub |
+| Desenvolvimento | VS Code e pgAdmin 4 |
+
+## Arquitetura
+
+```mermaid
+flowchart TD
+    A[Interface do usuário] --> B[API REST - FastAPI]
+    B --> C[Autenticação]
+    B --> D[Livros]
+    B --> E[Leitores]
+    B --> F[Empréstimos]
+    C --> G[(PostgreSQL)]
+    D --> G
+    E --> G
+    F --> G
+```
+
+## 🗄️ Banco de dados
+
+```mermaid
+erDiagram
+    LIVRO ||--o{ EMPRESTIMO : possui
+    LEITOR ||--o{ EMPRESTIMO : realiza
+
+    LIVRO {
+        int id_livro PK
+        varchar titulo
+        varchar autor
+        varchar isbn
+        int ano_publicacao
+        varchar categoria
+        text imagem
+    }
+
+    LEITOR {
+        int id_leitor PK
+        varchar nome
+        varchar email
+        varchar telefone
+        date data_cadastro
+    }
+
+    EMPRESTIMO {
+        int id_emprestimo PK
+        int id_livro FK
+        int id_leitor FK
+        date data_emprestimo
+        date data_prevista
+        date data_devolucao
+    }
+```
+
+O banco também possui as tabelas `auth_sessao` e
+`auth_tentativa`, destinadas ao controle de sessões
+e tentativas de autenticação.
+
+## Regras de negócio
+
+- Um livro não pode possuir dois empréstimos em aberto
+  simultaneamente.
+- A devolução prevista deve ser posterior à data do empréstimo.
+- A devolução não pode ocorrer antes do empréstimo.
+- Um empréstimo devolvido não pode ser devolvido novamente.
 - Livros devolvidos ficam disponíveis para novos empréstimos.
-- Empréstimos em aberto com prazo vencido são identificados automaticamente.
+- Empréstimos em atraso são identificados automaticamente.
 
+---
 
-## Como executar o projeto
+## Como executar localmente
 
 ### 1. Clonar o repositório
 
 ```bash
-git clone URL_DO_REPOSITORIO
+git clone https://github.com/heloisa19mh/Librix.git
 cd Librix
 ```
 
@@ -70,7 +206,7 @@ cd Librix
 python -m venv .venv
 ```
 
-Ativar no Windows (PowerShell):
+No Windows, utilizando PowerShell:
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
@@ -82,85 +218,115 @@ Ativar no Windows (PowerShell):
 python -m pip install -r requirements.txt
 ```
 
-### 4. Configurar o PostgreSQL
+### 4. Configurar o banco de dados
 
-Crie um banco de dados chamado `booktrack_db` no PostgreSQL.
+Crie um banco PostgreSQL chamado `booktrack_db`.
 
-No pgAdmin 4, selecione esse banco, abra o Query Tool e execute o conteúdo do arquivo `schema.sql`.
-
-Isso criará as tabelas:
-
-- livro
-- leitor
-- emprestimo
-
-Também serão criadas as restrições e o índice necessários para controlar os empréstimos.
-
-**Atenção:** execute o script apenas em um banco novo, sem essas tabelas.
+Execute o arquivo `schema.sql` utilizando o Query Tool
+do pgAdmin em um banco novo.
 
 ### 5. Configurar as variáveis de ambiente
 
-Crie um arquivo `.env` na raiz do projeto, utilizando `.env.example` como referência:
+Crie um arquivo `.env` na raiz do projeto, utilizando
+`.env.example` como referência.
 
 ```env
 DB_HOST=localhost
 DB_PORT=5432
 DB_NAME=booktrack_db
 DB_USER=postgres
-DB_PASSWORD=sua_senha_do_postgresql
+DB_PASSWORD=sua_senha
+ADMIN_USER=admin
+ADMIN_PASSWORD_HASH='seu_hash'
+APP_ENV=development
+PUBLIC_URL=http://127.0.0.1:8000
 ```
 
-### 6. Iniciar a API
+Para gerar o hash da senha administrativa:
+
+```bash
+python -c "from getpass import getpass; from pwdlib import PasswordHash; print(PasswordHash.recommended().hash(getpass('Senha: ')))"
+```
+
+Copie o hash gerado para `ADMIN_PASSWORD_HASH`.
+
+Nunca compartilhe ou envie o arquivo `.env` ao GitHub.
+
+### 6. Iniciar a aplicação
 
 ```bash
 python -m uvicorn main:app --reload
 ```
 
-### 7. Acessar a documentação
+### 7. Acessar o sistema
 
-A documentação interativa permite testar as rotas de livros, leitores e empréstimos.
+| Recurso | Endereço local |
+|---|---|
+| Librix | http://127.0.0.1:8000 |
+| Swagger UI | http://127.0.0.1:8000/docs |
 
-
-## Documentação da API
-
-Após iniciar a aplicação, acesse:
-
-http://127.0.0.1:8000/docs
-
-A documentação interativa é gerada automaticamente pelo FastAPI utilizando o Swagger UI.
-
+---
 
 ## Estrutura do projeto
 
 ```text
 Librix/
+├── frontend/
+│   ├── index.html
+│   ├── style.css
+│   ├── script.js
+│   ├── acesso.js
+│   ├── acesso.css
+│   ├── demo.js
+│   ├── menu.css
+│   ├── livro.css
+│   ├── transicoes.js
+│   ├── transicoes.css
+│   └── marca.svg
 ├── routers/
-│   ├── __init__.py
 │   ├── livros.py
 │   ├── leitores.py
 │   └── emprestimos.py
-├── .env.example
-├── .gitignore
+├── auth.py
 ├── database.py
 ├── main.py
-├── README.md
+├── seo.py
+├── schema.sql
 ├── requirements.txt
-└── schema.sql
+├── .env.example
+├── .gitignore
+└── README.md
 ```
 
-O projeto utiliza uma arquitetura modular, com as rotas organizadas por funcionalidade.
+## Validação funcional
 
-- `main.py`: inicialização da API e registro das rotas.
-- `database.py`: conexão com o PostgreSQL.
-- `routers/livros.py`: gerenciamento dos livros.
-- `routers/leitores.py`: gerenciamento dos leitores.
-- `routers/emprestimos.py`: empréstimos e devoluções.
-- `schema.sql`: estrutura do banco de dados.
-- `requirements.txt`: dependências Python.
-- `.env.example`: modelo das variáveis de ambiente.
-
+- Autenticação e encerramento de sessão.
+- Operações CRUD de livros e leitores.
+- Registro e devolução de empréstimos.
+- Controle de disponibilidade.
+- Pesquisa, filtros e paginação.
+- Modo demonstração.
+- Responsividade.
+- Temas e navegação.
 
 ## Status do projeto
 
-Em desenvolvimento.
-```
+Versão funcional validada em ambiente local, com evolução
+contínua.
+
+Atualmente, o sistema não está hospedado publicamente.
+
+## Desenvolvimento
+
+Desenvolvido por Maria Heloísa como projeto de portfólio
+na área de desenvolvimento de sistemas.
+
+[GitHub — heloisa19mh](https://github.com/heloisa19mh)
+
+---
+
+<div align="center">
+
+**Librix — seu acervo, conectado em um só lugar.**
+
+</div>

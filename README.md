@@ -17,6 +17,14 @@
 
 ---
 
+## Demonstração online
+
+**[Experimente o Librix](https://heloisa19mh.github.io/Librix/)**
+
+Explore o sistema sem precisar instalar nenhuma dependência.
+
+---
+
 ## Sobre o projeto
 
 O Librix é um sistema full-stack desenvolvido para modernizar
@@ -311,10 +319,11 @@ Librix/
 
 ## Status do projeto
 
-Versão funcional validada em ambiente local, com evolução
-contínua.
+Versão funcional validada em ambiente local, com evolução contínua.
 
-Atualmente, o sistema não está hospedado publicamente.
+Demonstração interativa disponível publicamente no GitHub Pages, com dados fictícios e armazenamento temporário no navegador.
+
+A versão full-stack utiliza FastAPI e PostgreSQL e pode ser executada localmente.
 
 ## Desenvolvimento
 

@@ -140,7 +140,7 @@ flowchart TD
     F --> G
 ```
 
-## 🗄️ Banco de dados
+## Banco de dados
 
 ```mermaid
 erDiagram
